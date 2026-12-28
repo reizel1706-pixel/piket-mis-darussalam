@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b1120" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <title>Piket Kebersihan Kantor MIS Darussalam</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0b1120;
+      --card: rgba(15, 23, 42, 0.85);
+      --card-border: rgba(148, 163, 184, 0.14);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --emerald: #10b981;
+      --emerald-soft: rgba(16, 185, 129, 0.14);
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.14);
+      --rose: #f43f5e;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0; width: 100%; max-width: 100vw; overflow-x: hidden;
+      touch-action: pan-y;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      background:
+        radial-gradient(circle at 10% 0%, rgba(16, 185, 129, 0.14), transparent 36%),
+        radial-gradient(circle at 95% 10%, rgba(245, 158, 11, 0.08), transparent 30%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100dvh;
+    }
+    .hidden { display: none !important; }
+    .container { width: 100%; max-width: 480px; margin: 0 auto; padding: 16px 16px 96px; }
+    .card {
+      background: var(--card); border: 1px solid var(--card-border);
+      border-radius: 20px; padding: 18px; backdrop-filter: blur(14px);
+    }
+    .badge {
+      display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px;
+      border-radius: 999px; font-size: 11px; font-weight: 700;
+      background: var(--emerald-soft); color: #34d399; border: 1px solid rgba(16,185,129,0.28);
+    }
+    label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 6px; }
+    input, select, textarea {
+      width: 100%; min-width: 0; max-width: 100%;
+      padding: 12px 13px; border-radius: 13px; font-size: 16px; font-family: inherit;
+      background: rgba(2, 6, 23, 0.65); color: var(--text);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none; border-color: var(--emerald); box-shadow: 0 0 0 3px rgba(16,185,129,0.18);
+    }
+    .btn {
+      border: 1px solid var(--card-border); background: rgba(30, 41, 59, 0.9);
+      color: var(--text); padding: 12px 16px; border-radius: 13px; font-size: 14px;
+      font-weight: 700; cursor: pointer; display: inline-flex; align-items: center;
+      justify-content: center; gap: 8px; transition: 0.15s ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary {
+      background: linear-gradient(135deg, #10b981, #059669); border-color: #059669; color: #022c22;
+      box-shadow: 0 8px 20px -8px rgba(16, 185, 129, 0.65);
+    }
+    .btn-amber { background: var(--amber-soft); border-color: rgba(245,158,11,0.35); color: #fbbf24; }
+    .btn-danger { background: rgba(244,63,94,0.14); border-color: rgba(244,63,94,0.35); color: #fb7185; }
+    .btn-sm { padding: 8px 12px; font-size: 12px; border-radius: 10px; }
+    .seg {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 5px;
+      background: rgba(2, 6, 23, 0.6); border: 1px solid var(--card-border); border-radius: 14px;
+    }
+    .seg button {
+      border: 0; background: transparent; color: var(--muted); padding: 10px;
+      border-radius: 10px; font-weight: 700; font-size: 13px; cursor: pointer;
+    }
+    .seg button.active { background: var(--emerald); color: #022c22; }
+    .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .stat {
+      background: rgba(2, 6, 23, 0.45); border: 1px solid var(--card-border);
+      border-radius: 16px; padding: 14px;
+    }
+    .stat .val { font-size: 20px; font-weight: 800; margin-top: 4px; }
+    .task-item {
+      display: flex; align-items: center; gap: 12px; padding: 13px;
+      border-radius: 14px; border: 1px solid var(--card-border);
+      background: rgba(2, 6, 23, 0.4); cursor: pointer;
+    }
+    .task-item input { width: 20px; height: 20px; accent-color: var(--emerald); flex-shrink: 0; }
+    .task-item span { font-size: 13.5px; font-weight: 500; }
+    .bottom-nav {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
+      max-width: 480px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+      padding: 10px 16px calc(12px + env(safe-area-inset-bottom));
+      background: rgba(11, 17, 32, 0.92); backdrop-filter: blur(14px);
+      border-top: 1px solid var(--card-border);
+    }
+    .bottom-nav button {
+      border: 0; background: transparent; color: var(--muted);
+      padding: 10px; border-radius: 12px; font-size: 12.5px; font-weight: 700; cursor: pointer;
+    }
+    .bottom-nav button.active { background: var(--emerald-soft); color: #34d399; }
+    .modal-bg {
+      position: fixed; inset: 0; z-index: 50; display: grid; place-items: center;
+      padding: 20px; background: rgba(2, 6, 23, 0.78); backdrop-filter: blur(8px);
+    }
+    .toast {
+      position: fixed; top: 16px; left: 50%; transform: translateX(-50%); z-index: 60;
+      background: #0f172a; border: 1px solid var(--emerald); color: #ecfdf5;
+      padding: 10px 16px; border-radius: 999px; font-size: 12.5px; font-weight: 600;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.4);
+    }
+    @media print {
+      .no-print, .bottom-nav { display: none !important; }
+      body { background: #fff; color: #000; }
+      .card { border: 1px solid #ccc; background: #fff; color: #000; }
+    }
+  </style>
+</head>
+<body>
+  <div id="toast" class="toast hidden"></div>
+
+  <!-- MODAL SUKSES -->
+  <div id="success-modal" class="modal-bg hidden">
+    <div class="card" style="max-width:340px;width:100%;text-align:center;">
+      <div style="width:56px;height:56px;border-radius:18px;background:var(--emerald-soft);color:#34d399;display:grid;place-items:center;margin:0 auto 12px;font-size:28px;">✓</div>
+      <h3 style="margin:0 0 6px;font-size:18px;">Berhasil!</h3>
+      <p id="success-modal-text" style="margin:0 0 16px;font-size:13.5px;color:var(--muted);">Laporan anda telah terkirim, silakan cek progres Anda</p>
+      <button type="button" class="btn btn-primary" style="width:100%;" onclick="closeSuccessModal()">Cek Progres Saya</button>
+    </div>
+  </div>
+
+  <div class="container">
+    <!-- LOGIN -->
+    <section id="view-login" style="padding-top:28px;">
+      <div class="card">
+        <span class="badge">MIS Darussalam • PWA</span>
+        <h1 style="margin:12px 0 4px;font-size:22px;font-weight:800;">Piket Kebersihan Kantor</h1>
+        <p style="margin:0 0 18px;font-size:13px;color:var(--muted);">Honor otomatis Rp 10.000 / piket • Batas 1x per minggu</p>
+
+        <div class="seg" style="margin-bottom:16px;">
+          <button type="button" id="seg-petugas" class="active" onclick="setLoginRole('petugas')">Petugas</button>
+          <button type="button" id="seg-admin" onclick="setLoginRole('admin')">Admin</button>
+        </div>
+
+        <form id="form-login-petugas" style="display:flex;flex-direction:column;gap:12px;">
+          <div>
+            <label for="login-petugas-id">Pilih Nama Petugas</label>
+            <select id="login-petugas-id" required><option value="">Memuat daftar...</option></select>
+          </div>
+          <div>
+            <label for="login-petugas-pin">PIN Petugas</label>
+            <input id="login-petugas-pin" type="password" inputmode="numeric" placeholder="Default: 1234" required />
+          </div>
+          <button type="submit" id="btn-login-petugas" class="btn btn-primary">Masuk sebagai Petugas</button>
+        </form>
+
+        <form id="form-login-admin" class="hidden" style="display:flex;flex-direction:column;gap:12px;">
+          <div>
+            <label for="login-admin-user">Username Admin</label>
+            <input id="login-admin-user" type="text" placeholder="admin" required />
+          </div>
+          <div>
+            <label for="login-admin-pass">Password Admin</label>
+            <input id="login-admin-pass" type="password" placeholder="••••••••" required />
+          </div>
+          <button type="submit" id="btn-login-admin" class="btn btn-primary">Masuk sebagai Admin</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- DASHBOARD PETUGAS -->
+    <section id="view-petugas" class="hidden">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+        <div>
+          <div style="font-size:11px;color:var(--muted);">Assalamu'alaikum,</div>
+          <div id="p-nama" style="font-size:18px;font-weight:800;">Petugas</div>
+        </div>
+        <button type="button" class="btn btn-sm no-print" onclick="logout()">Keluar</button>
+      </div>
+
+      <div class="stats" style="margin-bottom:14px;">
+        <div class="stat">
+          <div style="font-size:11px;color:var(--muted);">Total Piket</div>
+          <div id="p-total-piket" class="val" style="color:#34d399;">0x</div>
+        </div>
+        <div class="stat">
+          <div style="font-size:11px;color:var(--muted);">Total Honor</div>
+          <div id="p-total-honor" class="val" style="color:#fbbf24;">Rp 0</div>
+        </div>
+      </div>
+
+      <div id="ptab-lapor" class="card">
+        <h3 style="margin:0 0 12px;font-size:15px;">Form Laporan Piket</h3>
+        <form id="form-lapor" style="display:flex;flex-direction:column;gap:12px;">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+            <div>
+              <label for="inp-tanggal">Tanggal (Bisa Diedit)</label>
+              <input id="inp-tanggal" type="date" required onchange="syncHari()" />
+            </div>
+            <div>
+              <label for="inp-hari">Hari (Otomatis)</label>
+              <input id="inp-hari" type="text" readonly />
+            </div>
+          </div>
+          <div id="libur-notice" class="hidden" style="font-size:12px;color:#fda4af;background:rgba(244,63,94,0.12);padding:10px;border-radius:12px;"></div>
+
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <label style="margin:0;">Centang Tugas yang Diselesaikan (3 Tugas Wajib)</label>
+            <label class="task-item"><input type="checkbox" name="tugas" value="Menyapu dan mengepel ruang kantor dan koridor" /><span>Menyapu & mengepel ruang kantor dan koridor</span></label>
+            <label class="task-item"><input type="checkbox" name="tugas" value="Membersihkan halaman depan" /><span>Membersihkan halaman depan</span></label>
+            <label class="task-item"><input type="checkbox" name="tugas" value="Membuang sampah ke TPS" /><span>Membuang sampah ke TPS</span></label>
+          </div>
+
+          <div>
+            <label for="inp-catatan">Catatan (Opsional)</label>
+            <textarea id="inp-catatan" rows="2" placeholder="Tambahkan catatan jika perlu..."></textarea>
+          </div>
+          <button type="submit" id="btn-submit-lapor" class="btn btn-primary">Kirim Laporan (Rp 10.000)</button>
+        </form>
+      </div>
+
+      <div id="ptab-progres" class="hidden card">
+        <h3 style="margin:0 0 12px;font-size:15px;">Riwayat & Progres Piket</h3>
+        <div id="p-riwayat-list" style="display:flex;flex-direction:column;gap:10px;"></div>
+      </div>
+    </section>
+
+    <!-- DASHBOARD ADMIN -->
+    <section id="view-admin" class="hidden">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+        <div>
+          <span class="badge">Administrator</span>
+          <div style="font-size:18px;font-weight:800;margin-top:4px;">Lobi Admin Piket</div>
+        </div>
+        <button type="button" class="btn btn-sm no-print" onclick="logout()">Keluar</button>
+      </div>
+
+      <div class="stats" style="margin-bottom:12px;">
+        <div class="stat">
+          <div style="font-size:11px;color:var(--muted);">Total Laporan</div>
+          <div id="a-total-lap" class="val" style="color:#34d399;">0</div>
+        </div>
+        <div class="stat">
+          <div style="font-size:11px;color:var(--muted);">Total Honor</div>
+          <div id="a-total-honor" class="val" style="color:#fbbf24;">Rp 0</div>
+        </div>
+      </div>
+
+      <a id="admin-ss-link" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-amber no-print" style="width:100%;margin-bottom:14px;text-decoration:none;">
+        Buka Spreadsheet Utama ↗
+      </a>
+
+      <div id="atab-petugas" class="card">
+        <h3 style="margin:0 0 12px;font-size:15px;">Kelola Petugas & Jadwal</h3>
+        <form id="form-petugas" style="display:flex;flex-direction:column;gap:10px;margin-bottom:14px;">
+          <input type="hidden" id="edit-p-id" />
+          <input id="edit-p-nama" placeholder="Nama Petugas" required />
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+            <select id="edit-p-hari">
+              <option>Senin</option><option>Selasa</option><option>Rabu</option>
+              <option>Kamis</option><option>Jumat</option><option>Sabtu</option>
+            </select>
+            <input id="edit-p-pin" placeholder="PIN (1234)" value="1234" />
+          </div>
+          <div style="display:flex;gap:8px;">
+            <button type="submit" id="btn-save-petugas" class="btn btn-primary btn-sm" style="flex:1;">Simpan Petugas</button>
+            <button type="button" class="btn btn-sm" onclick="resetPetugasForm()">Batal</button>
+          </div>
+        </form>
+        <div id="a-petugas-list" style="display:flex;flex-direction:column;gap:8px;"></div>
+      </div>
+
+      <div id="atab-rekap" class="hidden card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;">
+          <h3 style="margin:0;font-size:15px;">Rekap Laporan</h3>
+          <div style="display:flex;gap:6px;" class="no-print">
+            <button type="button" class="btn btn-sm" onclick="exportCSV()">CSV</button>
+            <button type="button" class="btn btn-sm" onclick="window.print()">Cetak</button>
+          </div>
+        </div>
+        <div style="margin-bottom:12px;" class="no-print">
+          <label for="filter-bulan">Filter Bulan</label>
+          <input id="filter-bulan" type="month" onchange="renderAdminRekap()" />
+        </div>
+        <div id="a-rekap-list" style="display:flex;flex-direction:column;gap:8px;"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- BOTTOM NAV -->
+  <nav id="nav-petugas" class="bottom-nav hidden">
+    <button type="button" id="pnav-lapor" class="active" onclick="switchPetugasTab('lapor')">Lapor Piket</button>
+    <button type="button" id="pnav-progres" onclick="switchPetugasTab('progres')">Progres Saya</button>
+  </nav>
+  <nav id="nav-admin" class="bottom-nav hidden">
+    <button type="button" id="anav-petugas" class="active" onclick="switchAdminTab('petugas')">Petugas</button>
+    <button type="button" id="anav-rekap" onclick="switchAdminTab('rekap')">Rekap Honor</button>
+  </nav>
+
+  <script>
+    // GANTI DENGAN URL /exec HASIL DEPLOY APPS SCRIPT ANDA
+    const API_URL = 'https://script.google.com/macros/s/AKfycbwXjUpCvqoeIjDxd61RwpGF2pUJn858ArU6Uiu9CtCetH6dK5_Au4qCIKgob-C9nRsZ/exec';
+    const HARI_ID = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+
+    let currentRole = null;
+    let currentUser = null;
+    let petugasHolidays = [];
+    let adminData = { petugas: [], laporan: [], spreadsheetUrl: '' };
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      setTimeout(() => t.classList.add('hidden'), 3200);
+    }
+
+    async function apiGet(action) {
+      const res = await fetch(`${API_URL}?action=${encodeURIComponent(action)}`, { method: 'GET', redirect: 'follow' });
+      return res.json();
+    }
+
+    async function apiPost(action, body = {}) {
+      const res = await fetch(API_URL, {
+        method: 'POST',
+        redirect: 'follow',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ action, ...body })
+      });
+      return res.json();
+    }
+
+    function setLoginRole(role) {
+      document.getElementById('seg-petugas').classList.toggle('active', role === 'petugas');
+      document.getElementById('seg-admin').classList.toggle('active', role === 'admin');
+      document.getElementById('form-login-petugas').classList.toggle('hidden', role !== 'petugas');
+      document.getElementById('form-login-admin').classList.toggle('hidden', role !== 'admin');
+    }
+
+    async function loadPublicPetugas() {
+      const sel = document.getElementById('login-petugas-id');
+      try {
+        const res = await apiGet('petugasList');
+        const list = res.data || [];
+        const hariIni = HARI_ID[new Date().getDay()];
+        const sesuai = list.filter(p => p.hariJadwal === hariIni);
+        const lainnya = list.filter(p => p.hariJadwal !== hariIni);
+        let html = '';
+        if (sesuai.length) {
+          html += `<optgroup label="Jadwal Hari Ini (${hariIni})">` +
+            sesuai.map(p => `<option value="${p.id}">${p.nama} (${p.hariJadwal})</option>`).join('') +
+            `</optgroup>`;
+        }
+        if (lainnya.length) {
+          html += `<optgroup label="Semua Petugas Lainnya">` +
+            lainnya.map(p => `<option value="${p.id}">${p.nama} (${p.hariJadwal})</option>`).join('') +
+            `</optgroup>`;
+        }
+        sel.innerHTML = html || '<option value="">Belum ada petugas</option>';
+      } catch {
+        sel.innerHTML = '<option value="">Gagal memuat API (cek API_URL)</option>';
+      }
+    }
+
+    document.getElementById('form-login-petugas').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('btn-login-petugas');
+      btn.disabled = true; btn.textContent = 'Memeriksa...';
+      try {
+        const res = await apiPost('login', {
+          role: 'petugas',
+          petugasId: document.getElementById('login-petugas-id').value,
+          pin: document.getElementById('login-petugas-pin').value
+        });
+        if (!res.success) return showToast(res.message);
+        currentRole = 'petugas';
+        currentUser = res.user;
+        document.getElementById('view-login').classList.add('hidden');
+        document.getElementById('view-petugas').classList.remove('hidden');
+        document.getElementById('nav-petugas').classList.remove('hidden');
+        document.getElementById('p-nama').textContent = currentUser.nama;
+        setToday();
+        renderPetugas(res.data);
+      } catch {
+        showToast('Koneksi gagal. Periksa URL /exec.');
+      } finally {
+        btn.disabled = false; btn.textContent = 'Masuk sebagai Petugas';
+      }
+    });
+
+    document.getElementById('form-login-admin').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('btn-login-admin');
+      btn.disabled = true; btn.textContent = 'Memeriksa...';
+      try {
+        const res = await apiPost('login', {
+          role: 'admin',
+          username: document.getElementById('login-admin-user').value,
+          password: document.getElementById('login-admin-pass').value
+        });
+        if (!res.success) return showToast(res.message);
+        currentRole = 'admin';
+        currentUser = res.user;
+        adminData = res.data;
+        document.getElementById('view-login').classList.add('hidden');
+        document.getElementById('view-admin').classList.remove('hidden');
+        document.getElementById('nav-admin').classList.remove('hidden');
+        renderAdmin();
+      } catch {
+        showToast('Koneksi gagal. Periksa URL /exec.');
+      } finally {
+        btn.disabled = false; btn.textContent = 'Masuk sebagai Admin';
+      }
+    });
+
+    function logout() {
+      currentRole = null; currentUser = null;
+      ['view-petugas', 'view-admin', 'nav-petugas', 'nav-admin'].forEach(id => document.getElementById(id).classList.add('hidden'));
+      document.getElementById('view-login').classList.remove('hidden');
+      document.getElementById('login-petugas-pin').value = '';
+      document.getElementById('login-admin-pass').value = '';
+    }
+
+    function setToday() {
+      document.getElementById('inp-tanggal').value = new Date().toISOString().slice(0, 10);
+      syncHari();
+    }
+
+    function syncHari() {
+      const val = document.getElementById('inp-tanggal').value;
+      const notice = document.getElementById('libur-notice');
+      if (!val) return;
+      const [y, m, d] = val.split('-').map(Number);
+      const dt = new Date(y, m - 1, d);
+      document.getElementById('inp-hari').value = HARI_ID[dt.getDay()];
+      const isLibur = dt.getDay() === 0 || petugasHolidays.includes(val);
+      notice.classList.toggle('hidden', !isLibur);
+      notice.textContent = dt.getDay() === 0 ? 'Hari Minggu: tidak ada kegiatan kebersihan.' : 'Tanggal merah/libur: tidak ada kegiatan kebersihan.';
+    }
+
+    function renderPetugas(data) {
+      petugasHolidays = data.holidays || [];
+      document.getElementById('p-total-piket').textContent = (data.totalPiket || 0) + 'x';
+      document.getElementById('p-total-honor').textContent = 'Rp ' + Number(data.totalHonor || 0).toLocaleString('id-ID');
+      const list = document.getElementById('p-riwayat-list');
+      list.innerHTML = (data.laporan || []).map(l => `
+        <div class="stat">
+          <div style="display:flex;justify-content:space-between;font-size:12px;">
+            <strong>${l.hari}, ${l.tanggal}</strong>
+            <span style="color:#fbbf24;font-weight:700;">Rp ${Number(l.honor).toLocaleString('id-ID')}</span>
+          </div>
+          <div style="font-size:12px;color:var(--muted);margin-top:4px;">${l.tugas}</div>
+        </div>
+      `).join('') || '<div style="font-size:13px;color:var(--muted);">Belum ada riwayat laporan.</div>';
+    }
+
+    document.getElementById('form-lapor').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const tugas = [...document.querySelectorAll('input[name="tugas"]:checked')].map(el => el.value);
+      if (!tugas.length) return showToast('Centang minimal 1 tugas!');
+      const btn = document.getElementById('btn-submit-lapor');
+      btn.disabled = true; btn.textContent = 'Mengirim...';
+      try {
+        const res = await apiPost('submitLaporan', {
+          petugasId: currentUser.id,
+          nama: currentUser.nama,
+          tanggal: document.getElementById('inp-tanggal').value,
+          tugas,
+          catatan: document.getElementById('inp-catatan').value
+        });
+        if (res.dashboard) renderPetugas(res.dashboard);
+        if (!res.success) return showToast(res.message);
+        document.getElementById('form-lapor').reset();
+        setToday();
+        document.getElementById('success-modal-text').textContent = res.message;
+        document.getElementById('success-modal').classList.remove('hidden');
+      } catch {
+        showToast('Gagal mengirim laporan.');
+      } finally {
+        btn.disabled = false; btn.textContent = 'Kirim Laporan (Rp 10.000)';
+      }
+    });
+
+    function closeSuccessModal() {
+      document.getElementById('success-modal').classList.add('hidden');
+      switchPetugasTab('progres');
+    }
+
+    function switchPetugasTab(tab) {
+      document.getElementById('ptab-lapor').classList.toggle('hidden', tab !== 'lapor');
+      document.getElementById('ptab-progres').classList.toggle('hidden', tab !== 'progres');
+      document.getElementById('pnav-lapor').classList.toggle('active', tab === 'lapor');
+      document.getElementById('pnav-progres').classList.toggle('active', tab === 'progres');
+    }
+
+    function switchAdminTab(tab) {
+      document.getElementById('atab-petugas').classList.toggle('hidden', tab !== 'petugas');
+      document.getElementById('atab-rekap').classList.toggle('hidden', tab !== 'rekap');
+      document.getElementById('anav-petugas').classList.toggle('active', tab === 'petugas');
+      document.getElementById('anav-rekap').classList.toggle('active', tab === 'rekap');
+    }
+
+    function renderAdmin() {
+      const ssLink = document.getElementById('admin-ss-link');
+      if (adminData.spreadsheetUrl) ssLink.href = adminData.spreadsheetUrl;
+      document.getElementById('a-petugas-list').innerHTML = (adminData.petugas || []).map(p => `
+        <div class="stat" style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <div>
+            <div style="font-weight:700;font-size:13.5px;">${p.nama}</div>
+            <div style="font-size:11.5px;color:var(--muted);">${p.hariJadwal} • PIN: ${p.pin}</div>
+          </div>
+          <div style="display:flex;gap:6px;">
+            <button type="button" class="btn btn-sm" onclick='editPetugas(${JSON.stringify(p)})'>Edit</button>
+            <button type="button" class="btn btn-danger btn-sm" onclick="hapusPetugas('${p.id}')">Hapus</button>
+          </div>
+        </div>
+      `).join('');
+      renderAdminRekap();
+    }
+
+    function renderAdminRekap() {
+      const bln = document.getElementById('filter-bulan').value;
+      const list = (adminData.laporan || []).filter(l => !bln || l.tanggal.startsWith(bln));
+      document.getElementById('a-total-lap').textContent = list.length;
+      document.getElementById('a-total-honor').textContent = 'Rp ' + list.reduce((s, i) => s + Number(i.honor || 0), 0).toLocaleString('id-ID');
+      document.getElementById('a-rekap-list').innerHTML = list.map(l => `
+        <div class="stat">
+          <div style="display:flex;justify-content:space-between;font-size:12.5px;">
+            <strong>${l.nama}</strong>
+            <span style="color:#fbbf24;font-weight:700;">Rp ${Number(l.honor).toLocaleString('id-ID')}</span>
+          </div>
+          <div style="font-size:11.5px;color:var(--muted);margin-top:3px;">${l.hari}, ${l.tanggal} • ${l.status}</div>
+        </div>
+      `).join('') || '<div style="font-size:13px;color:var(--muted);">Belum ada laporan pada filter ini.</div>';
+    }
+
+    function editPetugas(p) {
+      document.getElementById('edit-p-id').value = p.id;
+      document.getElementById('edit-p-nama').value = p.nama;
+      document.getElementById('edit-p-hari').value = p.hariJadwal;
+      document.getElementById('edit-p-pin').value = p.pin;
+    }
+
+    function resetPetugasForm() {
+      document.getElementById('form-petugas').reset();
+      document.getElementById('edit-p-id').value = '';
+    }
+
+    document.getElementById('form-petugas').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const res = await apiPost('savePetugas', {
+        id: document.getElementById('edit-p-id').value,
+        nama: document.getElementById('edit-p-nama').value,
+        hariJadwal: document.getElementById('edit-p-hari').value,
+        pin: document.getElementById('edit-p-pin').value || '1234'
+      });
+      if (res.data) { adminData = res.data; renderAdmin(); }
+      resetPetugasForm();
+      showToast(res.message);
+    });
+
+    async function hapusPetugas(id) {
+      if (!confirm('Hapus petugas ini?')) return;
+      const res = await apiPost('deletePetugas', { petugasId: id });
+      if (res.data) { adminData = res.data; renderAdmin(); }
+      showToast(res.message);
+    }
+
+    function exportCSV() {
+      const bln = document.getElementById('filter-bulan').value;
+      const list = (adminData.laporan || []).filter(l => !bln || l.tanggal.startsWith(bln));
+      const rows = ['Tanggal,Hari,Nama Petugas,Tugas,Status,Honor'];
+      list.forEach(l => rows.push(`"${l.tanggal}","${l.hari}","${l.nama}","${l.tugas}","${l.status}",${l.honor}`));
+      const blob = new Blob([rows.join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `rekap-piket-${bln || 'semua'}.csv`;
+      a.click();
+    }
+
+    if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => {});
+    loadPublicPetugas();
+  </script>
+</body>
+</html>
