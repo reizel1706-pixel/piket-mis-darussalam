@@ -8,15 +8,15 @@
   "theme_color": "#0b1120",
   "icons": [
     {
-      "src": "./logo-piket-mis.jpg",
+      "src": "./logo-piket-mis.png",
       "sizes": "192x192",
-      "type": "image/jpeg",
+      "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "./logo-piket-mis.jpg",
+      "src": "./logo-piket-mis.png",
       "sizes": "512x512",
-      "type": "image/jpeg",
+      "type": "image/png",
       "purpose": "maskable"
     }
   ]
