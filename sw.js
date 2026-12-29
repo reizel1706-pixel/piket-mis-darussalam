@@ -1,5 +1,5 @@
-const CACHE_NAME = 'piket-mis-v1';
-const ASSETS = ['./', './index.html', './manifest.webmanifest'];
+const CACHE_NAME = 'piket-mis-v2';
+const ASSETS = ['./', './index.html', './manifest.webmanifest', './logo-piket-mis.jpg'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE_NAME).then((c) => c.addAll(ASSETS)));
