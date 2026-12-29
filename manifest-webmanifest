@@ -2,6 +2,7 @@
   "name": "Piket Kebersihan Kantor MIS Darussalam",
   "short_name": "Piket MIS",
   "start_url": "./",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#0b1120",
   "theme_color": "#0b1120",
@@ -9,7 +10,8 @@
     {
       "src": "./logo-piket-mis.jpg",
       "sizes": "512x512",
-      "type": "image/jpeg"
+      "type": "image/jpeg",
+      "purpose": "any maskable"
     }
   ]
 }
