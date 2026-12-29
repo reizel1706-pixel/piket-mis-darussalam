@@ -1,4 +1,4 @@
-const CACHE_NAME = 'piket-mis-v3';
+const CACHE_NAME = 'piket-mis-v4';
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './logo-piket-mis.jpg'];
 
 self.addEventListener('install', (e) => {
