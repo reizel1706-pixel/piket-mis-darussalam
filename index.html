@@ -7,6 +7,7 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" href="./logo-piket-mis.jpg" type="image/jpeg" />
   <title>Piket Kebersihan Kantor MIS Darussalam</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -22,7 +23,6 @@
       --emerald-soft: rgba(16, 185, 129, 0.14);
       --amber: #f59e0b;
       --amber-soft: rgba(245, 158, 11, 0.14);
-      --rose: #f43f5e;
     }
     *, *::before, *::after { box-sizing: border-box; }
     html, body {
@@ -41,6 +41,12 @@
     .card {
       background: var(--card); border: 1px solid var(--card-border);
       border-radius: 20px; padding: 18px; backdrop-filter: blur(14px);
+    }
+    .brand-logo {
+      width: 76px; height: 76px; border-radius: 999px; object-fit: cover;
+      border: 2px solid rgba(16, 185, 129, 0.55);
+      box-shadow: 0 10px 24px -8px rgba(16, 185, 129, 0.45);
+      background: #0f172a;
     }
     .badge {
       display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px;
@@ -126,7 +132,6 @@
 <body>
   <div id="toast" class="toast hidden"></div>
 
-  <!-- MODAL SUKSES -->
   <div id="success-modal" class="modal-bg hidden">
     <div class="card" style="max-width:340px;width:100%;text-align:center;">
       <div style="width:56px;height:56px;border-radius:18px;background:var(--emerald-soft);color:#34d399;display:grid;place-items:center;margin:0 auto 12px;font-size:28px;">✓</div>
@@ -138,11 +143,14 @@
 
   <div class="container">
     <!-- LOGIN -->
-    <section id="view-login" style="padding-top:28px;">
+    <section id="view-login" style="padding-top:20px;">
       <div class="card">
-        <span class="badge">MIS Darussalam • PWA</span>
-        <h1 style="margin:12px 0 4px;font-size:22px;font-weight:800;">Piket Kebersihan Kantor</h1>
-        <p style="margin:0 0 18px;font-size:13px;color:var(--muted);">Honor otomatis Rp 10.000 / piket • Batas 1x per minggu</p>
+        <div style="display:flex;flex-direction:column;align-items:center;text-align:center;margin-bottom:16px;">
+          <img src="./logo-piket-mis.jpg" alt="Logo Piket Kebersihan MIS Darussalam" class="brand-logo" />
+          <span class="badge" style="margin-top:10px;">MIS Darussalam • PWA</span>
+          <h1 style="margin:8px 0 4px;font-size:20px;font-weight:800;">Piket Kebersihan Kantor</h1>
+          <p style="margin:0;font-size:12.5px;color:var(--muted);">Honor otomatis Rp 10.000 / piket • Batas 1x per minggu</p>
+        </div>
 
         <div class="seg" style="margin-bottom:16px;">
           <button type="button" id="seg-petugas" class="active" onclick="setLoginRole('petugas')">Petugas</button>
@@ -177,10 +185,13 @@
 
     <!-- DASHBOARD PETUGAS -->
     <section id="view-petugas" class="hidden">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
-        <div>
-          <div style="font-size:11px;color:var(--muted);">Assalamu'alaikum,</div>
-          <div id="p-nama" style="font-size:18px;font-weight:800;">Petugas</div>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;">
+        <div style="display:flex;align-items:center;gap:10px;min-width:0;">
+          <img src="./logo-piket-mis.jpg" alt="Logo MIS Darussalam" style="width:42px;height:42px;border-radius:999px;object-fit:cover;border:1.5px solid rgba(16,185,129,0.5);flex-shrink:0;" />
+          <div style="min-width:0;">
+            <div style="font-size:11px;color:var(--muted);">Assalamu'alaikum,</div>
+            <div id="p-nama" style="font-size:17px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Petugas</div>
+          </div>
         </div>
         <button type="button" class="btn btn-sm no-print" onclick="logout()">Keluar</button>
       </div>
@@ -234,10 +245,13 @@
 
     <!-- DASHBOARD ADMIN -->
     <section id="view-admin" class="hidden">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
-        <div>
-          <span class="badge">Administrator</span>
-          <div style="font-size:18px;font-weight:800;margin-top:4px;">Lobi Admin Piket</div>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <img src="./logo-piket-mis.jpg" alt="Logo MIS Darussalam" style="width:42px;height:42px;border-radius:999px;object-fit:cover;border:1.5px solid rgba(16,185,129,0.5);flex-shrink:0;" />
+          <div>
+            <span class="badge">Administrator</span>
+            <div style="font-size:17px;font-weight:800;margin-top:4px;">Lobi Admin Piket</div>
+          </div>
         </div>
         <button type="button" class="btn btn-sm no-print" onclick="logout()">Keluar</button>
       </div>
@@ -294,7 +308,6 @@
     </section>
   </div>
 
-  <!-- BOTTOM NAV -->
   <nav id="nav-petugas" class="bottom-nav hidden">
     <button type="button" id="pnav-lapor" class="active" onclick="switchPetugasTab('lapor')">Lapor Piket</button>
     <button type="button" id="pnav-progres" onclick="switchPetugasTab('progres')">Progres Saya</button>
@@ -305,8 +318,7 @@
   </nav>
 
   <script>
-    // GANTI DENGAN URL /exec HASIL DEPLOY APPS SCRIPT ANDA
-    const API_URL = 'https://script.google.com/macros/s/AKfycbwXjUpCvqoeIjDxd61RwpGF2pUJn858ArU6Uiu9CtCetH6dK5_Au4qCIKgob-C9nRsZ/exec';
+    const API_URL = 'https://script.google.com/macros/s/AKfycbzOMy7AB1y0Z-dJVuWE7T3ki-j4LckW3SxO1PMABA8sHwcdSFrc908xImBQJQlzmgw-VA/exec';
     const HARI_ID = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
 
     let currentRole = null;
