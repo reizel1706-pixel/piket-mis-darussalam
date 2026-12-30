@@ -1,4 +1,4 @@
-const CACHE_NAME = 'piket-mis-v5';
+const CACHE_NAME = 'piket-mis-v6';
 const ASSETS = [
   './',
   './index.html',
